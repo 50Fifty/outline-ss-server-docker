@@ -12,7 +12,8 @@ runs it with a mounted YAML config.
 
 - Multi-architecture images for `linux/amd64`, `linux/arm64`, `linux/arm/v7`,
   and `linux/arm/v6`.
-- Default upstream version `v1.9.2`.
+- Default upstream version `latest`, resolved from the upstream release page at
+  build time.
 - Configurable upstream version via Docker build arg `OUTLINE_SS_VERSION`.
 - Runtime command:
 
@@ -44,10 +45,10 @@ docker compose up -d --build
 The container listens on `127.0.0.1:8080` on the host. Put Caddy, nginx,
 Cloudflare Tunnel, or another TLS terminator in front of that address.
 
-To build a different upstream release:
+To pin a specific upstream release instead of building the latest:
 
 ```sh
-OUTLINE_SS_VERSION=v1.9.2 docker compose build
+OUTLINE_SS_VERSION=vX.Y.Z docker compose build
 ```
 
 ## Raspberry Pi Ubuntu 64-bit quick start
@@ -98,7 +99,7 @@ keep it out of source control because it contains your server secret.
 The GitHub Actions workflow publishes multi-architecture images to GHCR with:
 
 - `latest`
-- The packaged upstream version tag, such as `v1.9.2`
+- The packaged upstream version tag, such as `vX.Y.Z`
 
 Manual runs support an `outline_version` input. The workflow uses Docker Buildx
 and builds these platforms:
@@ -116,7 +117,7 @@ ghcr.io/<owner>/outline-ss-server-multiarch
 The workflow also runs daily at `09:00 Singapore Time` (`01:00 UTC`) and
 resolves the latest stable upstream tunnel-server release before publishing.
 Manual dispatch accepts either `latest` or an explicit release tag such as
-`v1.9.2`.
+`vX.Y.Z`.
 
 ## Upstream references
 

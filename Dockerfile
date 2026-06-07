@@ -1,6 +1,6 @@
 FROM --platform=$BUILDPLATFORM alpine:3.22 AS downloader
 
-ARG OUTLINE_SS_VERSION=v1.9.2
+ARG OUTLINE_SS_VERSION=latest
 ARG TARGETOS
 ARG TARGETARCH
 ARG TARGETVARIANT
@@ -8,6 +8,15 @@ ARG TARGETVARIANT
 RUN apk add --no-cache ca-certificates curl tar
 
 RUN set -eux; \
+    if [ "${OUTLINE_SS_VERSION}" = "latest" ]; then \
+      latest_url="$(curl -fsSIL -o /dev/null -w '%{url_effective}' https://github.com/OutlineFoundation/tunnel-server/releases/latest)"; \
+      latest_url="${latest_url%/}"; \
+      OUTLINE_SS_VERSION="${latest_url##*/}"; \
+    fi; \
+    if ! printf '%s\n' "${OUTLINE_SS_VERSION}" | grep -Eq '^v[0-9]+[.][0-9]+[.][0-9]+([._-][A-Za-z0-9._-]+)?$'; then \
+      echo "Invalid OUTLINE_SS_VERSION: ${OUTLINE_SS_VERSION}. Expected latest or a tag like vX.Y.Z." >&2; \
+      exit 1; \
+    fi; \
     version="${OUTLINE_SS_VERSION#v}"; \
     platform="${TARGETOS}/${TARGETARCH}${TARGETVARIANT}"; \
     case "${platform}" in \

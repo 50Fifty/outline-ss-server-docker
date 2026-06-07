@@ -56,7 +56,7 @@ jobs:
           fi
 
           if ! printf '%s' "${outline_version}" | grep -Eq '^v[0-9]+[.][0-9]+[.][0-9]+([._-][A-Za-z0-9._-]+)?$'; then
-            echo "Invalid outline_version: ${outline_version}. Expected a tag like v1.9.2." >&2
+            echo "Invalid outline_version: ${outline_version}. Expected a tag like vX.Y.Z." >&2
             exit 1
           fi
 

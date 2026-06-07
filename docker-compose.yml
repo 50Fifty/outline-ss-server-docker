@@ -3,8 +3,8 @@ services:
     build:
       context: .
       args:
-        OUTLINE_SS_VERSION: ${OUTLINE_SS_VERSION:-v1.9.2}
-    image: outline-ss-server-multiarch:${OUTLINE_SS_VERSION:-v1.9.2}
+        OUTLINE_SS_VERSION: ${OUTLINE_SS_VERSION:-latest}
+    image: outline-ss-server-multiarch:${OUTLINE_SS_VERSION:-latest}
     restart: unless-stopped
     ports:
       - "127.0.0.1:8080:8080"
