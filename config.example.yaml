@@ -1,0 +1,18 @@
+web:
+  servers:
+    - id: outline-ws
+      listen:
+        - "0.0.0.0:8080"
+
+services:
+  - listeners:
+      - type: websocket-stream
+        web_server: outline-ws
+        path: /tcp-REPLACE_WITH_RANDOM_SECRET_PATH
+      - type: websocket-packet
+        web_server: outline-ws
+        path: /udp-REPLACE_WITH_RANDOM_SECRET_PATH
+    keys:
+      - id: 1
+        cipher: chacha20-ietf-poly1305
+        secret: REPLACE_WITH_RANDOM_SECRET

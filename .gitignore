@@ -1,0 +1,8 @@
+config.yaml
+.env
+.DS_Store
+
+# Local build and editor state
+*.log
+.idea/
+.vscode/
