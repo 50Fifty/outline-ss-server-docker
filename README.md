@@ -111,7 +111,7 @@ linux/amd64,linux/arm64,linux/arm/v7,linux/arm/v6
 The published image name is:
 
 ```text
-ghcr.io/<owner>/outline-ss-server-multiarch
+ghcr.io/<owner>/outline-ss-server
 ```
 
 The workflow also runs daily at `09:00 Singapore Time` (`01:00 UTC`) and
